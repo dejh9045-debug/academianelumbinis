@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academia Nelumbinis — Отчёты</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0D0806;
+            color: #F5EDE3;
+            line-height: 1.6;
+            font-weight: 300;
+            font-size: 18px;
+            letter-spacing: 0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .gold {
+            color: #D4AF37;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 0;
+            background: rgba(13, 8, 6, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 0.12em;
+            color: #F5EDE3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .logo:hover {
+            color: #D4AF37;
+        }
+        .logo span {
+            color: #D4AF37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            color: #B8A899;
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #D4AF37;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: #F5EDE3;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a.active {
+            color: #D4AF37;
+        }
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 28px;
+            height: 1.5px;
+            background: #F5EDE3;
+            transition: 0.3s;
+        }
+
+        .page-header {
+            padding: 140px 0 60px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .page-header .section-label {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 16px;
+        }
+
+        .page-header p {
+            font-size: 1.15rem;
+            color: #B8A899;
+            max-width: 640px;
+            font-style: italic;
+        }
+
+        .foundation-section {
+            padding: 60px 0 80px;
+        }
+
+        .foundation-content {
+            max-width: 1000px;
+        }
+
+        .foundation-content h2 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 1.6rem;
+            letter-spacing: 0.04em;
+            margin: 40px 0 16px;
+            color: #D4AF37;
+        }
+
+        .foundation-content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .foundation-content h3 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 0.04em;
+            margin: 28px 0 12px;
+            color: #D4AF37;
+        }
+
+        .foundation-content p {
+            color: #D4CFC8;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .foundation-content ul {
+            color: #D4CFC8;
+            font-size: 1rem;
+            line-height: 1.8;
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .foundation-content ul li {
+            margin-bottom: 4px;
+        }
+
+        .report-block {
+            background: #150D0A;
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            border-radius: 4px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+            transition: all 0.3s;
+        }
+
+        .report-block:hover {
+            border-color: rgba(212, 175, 55, 0.15);
+        }
+
+        .report-block .report-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #D4AF37;
+            margin-bottom: 4px;
+        }
+
+        .report-block .report-period {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #7A6F66;
+            margin-bottom: 16px;
+        }
+
+        .foundation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .foundation-table th {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            text-align: left;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+        }
+
+        .foundation-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+            color: #D4CFC8;
+        }
+
+        .foundation-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .foundation-table .amount {
+            font-family: 'Cinzel', serif;
+            color: #D4AF37;
+            font-weight: 400;
+        }
+
+        .report-total {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: #D4AF37;
+            margin-top: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .report-achievements {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: rgba(212, 175, 55, 0.04);
+            border-radius: 3px;
+        }
+
+        .report-achievements p {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: #B8A899;
+        }
+
+        .report-achievements p:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0 24px;
+        }
+
+        .project-card {
+            background: #0D0806;
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            border-radius: 4px;
+            padding: 16px 20px;
+        }
+
+        .project-card .project-name {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #D4AF37;
+        }
+
+        .project-card .project-budget {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            color: #B8A899;
+            margin: 4px 0 6px;
+        }
+
+        .project-card .project-status {
+            font-size: 0.85rem;
+            color: #7A6F66;
+        }
+
+        .project-card .project-status.in-progress {
+            color: #D4AF37;
+        }
+
+        .project-card .project-status.done {
+            color: #6A8F6A;
+        }
+
+        .foundation-contact {
+            margin-top: 40px;
+            padding: 24px 32px;
+            background: #150D0A;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 4px;
+        }
+
+        .foundation-contact p {
+            margin-bottom: 4px;
+            color: #B8A899;
+            font-size: 0.95rem;
+        }
+
+        .foundation-contact p:last-child {
+            margin-bottom: 0;
+        }
+
+        .foundation-contact .label {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            padding: 60px 0 30px;
+            background: #0A0604;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .footer-col .label {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            color: #7A6F66;
+            font-size: 0.85rem;
+            font-weight: 300;
+            text-decoration: none;
+            transition: color 0.3s;
+            letter-spacing: 0.04em;
+        }
+        .footer-col a:hover {
+            color: #D4CFC8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom .copy {
+            font-size: 0.7rem;
+            color: #4A4038;
+            letter-spacing: 0.04em;
+            font-weight: 300;
+        }
+        .footer-bottom .copy .gold {
+            color: #7A6F66;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.65rem;
+            color: #3D352E;
+            font-style: italic;
+            letter-spacing: 0.04em;
+            text-align: right;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 20px;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(13, 8, 6, 0.96);
+                padding: 30px 40px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+
+            .container {
+                padding: 0 28px;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .footer-disclaimer {
+                text-align: left;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 18px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .foundation-content h2 {
+                font-size: 1.3rem;
+            }
+            .foundation-content h3 {
+                font-size: 1rem;
+            }
+            .report-block {
+                padding: 18px 16px;
+            }
+            .foundation-table {
+                font-size: 0.75rem;
+            }
+            .foundation-table th,
+            .foundation-table td {
+                padding: 6px 8px;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .foundation-contact {
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Academia <span>Nelumbinis</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="documents.html">Документы</a></li>
+                <li><a href="foundation.html">Фонд</a></li>
+                <li><a href="foundation-support.html">Поддержать</a></li>
+                <li><a href="foundation-reports.html" class="active">Отчёты</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="section-label">Отчёты</span>
+            <h1>Отчёты <span class="gold">Фонда развития</span></h1>
+            <p>Мы убеждены, что прозрачность — основа доверия. Мы публикуем ежеквартальные отчёты о поступлении и расходовании средств, а также ежегодный аудиторский отчёт.</p>
+        </div>
+    </section>
+
+    <section class="foundation-section">
+        <div class="container">
+            <div class="foundation-content">
+
+                <h2>Отчёт за IV квартал 2025 года</h2>
+                <p style="color: #7A6F66; font-style: italic; margin-top: -8px; margin-bottom: 16px;">октябрь — декабрь 2025</p>
+
+                <div class="report-block">
+                    <div class="report-title">Поступления</div>
+
+                    <table class="foundation-table">
+                        <thead>
+                            <tr>
+                                <th>Источник</th>
+                                <th style="text-align: right;">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Семья Келлер (грант на модернизацию лаборатории)</td>
+                                <td class="amount" style="text-align: right;">150 000</td>
+                            </tr>
+                            <tr>
+                                <td>Семья Монтегю (пожертвование на музыкальную студию)</td>
+                                <td class="amount" style="text-align: right;">40 000</td>
+                            </tr>
+                            <tr>
+                                <td>Корпорация Синклер (грант на научные проекты)</td>
+                                <td class="amount" style="text-align: right;">25 000</td>
+                            </tr>
+                            <tr>
+                                <td>Фонд де ла Круа (стипендии для 12 класса)</td>
+                                <td class="amount" style="text-align: right;">18 000</td>
+                            </tr>
+                            <tr>
+                                <td>Частные пожертвования (родители, выпускники)</td>
+                                <td class="amount" style="text-align: right;">12 500</td>
+                            </tr>
+                            <tr>
+                                <td>Фонд фон Рихтхофен (ремонт теннисного корта)</td>
+                                <td class="amount" style="text-align: right;">35 000</td>
+                            </tr>
+                            <tr>
+                                <td>Прочие поступления</td>
+                                <td class="amount" style="text-align: right;">4 500</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; border-top: 1px solid rgba(212, 175, 55, 0.15);">ИТОГО ПОСТУПЛЕНИЙ</td>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; text-align: right; border-top: 1px solid rgba(212, 175, 55, 0.15);">285 000</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="report-title" style="margin-top: 20px;">Расходование</div>
+
+                    <table class="foundation-table">
+                        <thead>
+                            <tr>
+                                <th>Статья</th>
+                                <th style="text-align: right;">Сумма</th>
+                                <th>Назначение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Лабораторное оборудование</td>
+                                <td class="amount" style="text-align: right;">125 000</td>
+                                <td>Закупка микроскопов, ДНК-анализатора, реактивов</td>
+                            </tr>
+                            <tr>
+                                <td>Ремонт теннисного корта</td>
+                                <td class="amount" style="text-align: right;">35 000</td>
+                                <td>Грунтовое покрытие, освещение</td>
+                            </tr>
+                            <tr>
+                                <td>Стипендии (осень 2025)</td>
+                                <td class="amount" style="text-align: right;">18 000</td>
+                                <td>5 стипендий по 3 600</td>
+                            </tr>
+                            <tr>
+                                <td>Театральные костюмы и декорации</td>
+                                <td class="amount" style="text-align: right;">12 000</td>
+                                <td>Подготовка к премьере «Сон в летнюю ночь»</td>
+                            </tr>
+                            <tr>
+                                <td>Обновление библиотечного фонда</td>
+                                <td class="amount" style="text-align: right;">8 000</td>
+                                <td>Книги, электронные базы данных</td>
+                            </tr>
+                            <tr>
+                                <td>Организация благотворительного вечера</td>
+                                <td class="amount" style="text-align: right;">7 500</td>
+                                <td>Проведение гала-ужина</td>
+                            </tr>
+                            <tr>
+                                <td>Административные расходы</td>
+                                <td class="amount" style="text-align: right;">4 500</td>
+                                <td>Юридические услуги, банковское обслуживание</td>
+                            </tr>
+                            <tr>
+                                <td>Резервный фонд</td>
+                                <td class="amount" style="text-align: right;">75 000</td>
+                                <td>На плановые проекты 2025 года</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; border-top: 1px solid rgba(212, 175, 55, 0.15);">ИТОГО РАСХОДОВ</td>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; text-align: right; border-top: 1px solid rgba(212, 175, 55, 0.15);">285 000</td>
+                                <td style="border-top: 1px solid rgba(212, 175, 55, 0.15);"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="report-achievements">
+                        <p><strong style="color: #D4AF37;">Ключевые достижения:</strong></p>
+                        <p>• Завершена модернизация лаборатории биоинженерии.</p>
+                        <p>• Проведён Рождественский благотворительный вечер, собравший дополнительно 8 000 на стипендии.</p>
+                        <p>• Начаты переговоры о строительстве обсерватории (проект 2025 года).</p>
+                        <p>• Обновлён теннисный корт, введено вечернее освещение.</p>
+                    </div>
+                </div>
+
+                <h2>Отчёт за III квартал 2025 года</h2>
+                <p style="color: #7A6F66; font-style: italic; margin-top: -8px; margin-bottom: 16px;">июль — сентябрь </p>
+
+                <div class="report-block">
+                    <div class="report-title">Поступления</div>
+
+                    <table class="foundation-table">
+                        <thead>
+                            <tr>
+                                <th>Источник</th>
+                                <th style="text-align: right;">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Семья Келлер (целевой взнос на компьютерный клуб)</td>
+                                <td class="amount" style="text-align: right;">80 000</td>
+                            </tr>
+                            <tr>
+                                <td>Выпускники (ежегодный сбор Alumni)</td>
+                                <td class="amount" style="text-align: right;">15 000</td>
+                            </tr>
+                            <tr>
+                                <td>Частные пожертвования</td>
+                                <td class="amount" style="text-align: right;">10 200</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; border-top: 1px solid rgba(212, 175, 55, 0.15);">ИТОГО</td>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; text-align: right; border-top: 1px solid rgba(212, 175, 55, 0.15);">105 200</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="report-title" style="margin-top: 20px;">Расходование</div>
+
+                    <table class="foundation-table">
+                        <thead>
+                            <tr>
+                                <th>Статья</th>
+                                <th style="text-align: right;">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Компьютерный клуб (VR-шлемы, обновление ПК)</td>
+                                <td class="amount" style="text-align: right;">80 000</td>
+                            </tr>
+                            <tr>
+                                <td>Стипендии (летняя школа)</td>
+                                <td class="amount" style="text-align: right;">10 000</td>
+                            </tr>
+                            <tr>
+                                <td>Расходы на приёмную кампанию</td>
+                                <td class="amount" style="text-align: right;">5 200</td>
+                            </tr>
+                            <tr>
+                                <td>Ремонт библиотеки (частичный)</td>
+                                <td class="amount" style="text-align: right;">10 000</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; border-top: 1px solid rgba(212, 175, 55, 0.15);">ИТОГО</td>
+                                <td style="font-family: 'Cinzel', serif; color: #D4AF37; text-align: right; border-top: 1px solid rgba(212, 175, 55, 0.15);">105 200</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <h2>Предстоящие проекты (2026 год)</h2>
+
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-name">Строительство обсерватории</div>
+                        <div class="project-budget">Бюджет: 320 000</div>
+                        <div class="project-status in-progress">Сбор средств</div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-name">Модернизация бассейна</div>
+                        <div class="project-budget">Бюджет: 45 000</div>
+                        <div class="project-status in-progress">Планируется на лето 2026</div>
+                    </div>
+                </div>
+
+                <h2>Как мы отчитываемся</h2>
+                <ul>
+                    <li><strong>Квартальные отчёты</strong> — публикуются на сайте не позднее 30 числа месяца, следующего за отчётным кварталом.</li>
+                    <li><strong>Аудиторский отчёт</strong> — независимая проверка один раз в год.</li>
+                    <li>По запросу предоставляем выписки по конкретным проектам и целевым пожертвованиям.</li>
+                </ul>
+
+                <div class="foundation-contact">
+                    <div class="label">Задать вопрос по отчётам</div>
+                    <p>Отдел развития пансиона «Academia Nelumbinis»</p>
+                    <p>Email: development@academianelumbinis.lu</p>
+                    <p>Телефон: +41 79 933 97 21 (внутренний 112)</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="label">Документы</span>
+                    <a href="documents.html">Все документы</a>
+                </div>
+                <div class="footer-col">
+                    <span class="label">Фонд школы</span>
+                    <a href="foundation.html">О фонде</a>
+                    <a href="foundation-support.html">Поддержать</a>
+                    <a href="foundation-reports.html">Отчёты</a>
+                </div>
+                <div class="footer-col">
+                    <span class="label">Новости</span>
+                    <a href="index.html#news">Все новости</a>
+                </div>
+                <div class="footer-col">
+                    <span class="label">Контакты</span>
+                    <a href="#">+41 79 933 97 21</a>
+                    <a href="#">info@academia-nelumbinis.lu</a>
+                    <a href="#">Luxembourg, Rue de l'Académie 12</a>
+                </div>
+                <div class="footer-col">
+                    <span class="label">Телеграм</span>
+                    <a href="https://t.me/+CX6GeVvFu2kzNjRi" target="_blank">@academia_nelumbinis</a>
+                    <a href="https://t.me/+CX6GeVvFu2kzNjRi" target="_blank">Чат учеников</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copy">
+                    © 2026 Academia Nelumbinis &nbsp;·&nbsp; <span class="gold">все права защищены</span>
+                </div>
+                <div class="footer-disclaimer">
+                    Данный проект не является реальной школой. Это всего лишь сайт для ролевого проекта.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+
+</body>
+</html>
